@@ -44,7 +44,7 @@
 
 1. **克隆專案**：
 ```bash
-git clone https://github.com/yourusername/tw-stock-agent.git
+git clone https://github.com/clsung/tw-stock-agent.git
 cd tw-stock-agent
 ```
 
