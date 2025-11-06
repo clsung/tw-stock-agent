@@ -6,10 +6,14 @@
 
 ## 簡介
 
-**tw-stock-agent** 是一個基於 Model Context Protocol (MCP) 的服務器，提供台灣股市資料查詢與分析功能。項目目前處於開發階段，正在進行架構重構以實現生產就緒的狀態。
+**tw-stock-agent** 是一個基於 Model Context Protocol (MCP) 的服務器,提供台灣股市資料查詢與分析功能。項目目前處於開發階段,正在進行架構重構以實現生產就緒的狀態。
+
+<a href="https://glama.ai/mcp/servers/@clsung/tw-stock-agent">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@clsung/tw-stock-agent/badge" alt="Taiwan Stock Agent MCP server" />
+</a>
 
 ### 核心功能
-* 台灣上市上櫃股票基本資料（公司概況、產業別、市值等）
+* 台灣上市上櫃股票基本資料(公司概況、產業別、市值等)
 * 股票歷史價格走勢和技術分析
 * 即時股票資訊和市場概況
 * 四大買賣點技術分析
@@ -24,11 +28,11 @@
 
 ## 開發狀態
 
-⚠️ **重要提示**: 本專案目前正在進行架構重構，請參考 [TODO.md](TODO.md) 了解開發路線圖。
+⚠️ **重要提示**: 本專案目前正在進行架構重構,請參考 [TODO.md](TODO.md) 了解開發路線圖。
 
 **當前架構狀態:**
 - ✅ 基本 MCP 工具實現
-- 🔄 正在整合雙架構（FastAPI + FastMCP）
+- 🔄 正在整合雙架構(FastAPI + FastMCP)
 - 🔄 實現完整異步 I/O 模式
 - ⏳ 待實現結構化輸出和資源模式
 - ⏳ 待添加資料庫持久化層
@@ -36,31 +40,31 @@
 ## 系統需求
 
 * **Python:** 3.11 或更高版本
-* **套件管理:** 僅支援 uv（依照 [CLAUDE.md](CLAUDE.md) 開發規範）
+* **套件管理:** 僅支援 uv(依照 [CLAUDE.md](CLAUDE.md) 開發規範)
 
 ## 安裝與設置
 
 ### 開發環境設置
 
-1. **克隆專案**：
+1. **克隆專案**:
 ```bash
 git clone https://github.com/clsung/tw-stock-agent.git
 cd tw-stock-agent
 ```
 
-2. **安裝依賴**（僅使用 uv）：
+2. **安裝依賴**(僅使用 uv):
 ```bash
 uv sync
 ```
 
-3. **設置 pre-commit hooks**：
+3. **設置 pre-commit hooks**:
 ```bash
 uv run pre-commit install
 ```
 
-4. **環境配置**：
+4. **環境配置**:
 ```bash
-# 複製環境變數模板（如果存在）
+# 複製環境變數模板(如果存在)
 cp .env.example .env
 ```
 
@@ -68,7 +72,7 @@ cp .env.example .env
 
 ### 開發模式
 ```bash
-# 使用 FastMCP 服務器（推薦）
+# 使用 FastMCP 服務器(推薦)
 uv run python mcp_server.py
 
 # 使用 MCP 開發工具
@@ -77,7 +81,7 @@ uv run mcp dev mcp_server.py
 
 ### MCP 客戶端整合
 
-**當前實現方式**（FastMCP stdio 模式）：
+**當前實現方式**(FastMCP stdio 模式):
 ```json
 {
   "mcpServers": {
@@ -90,7 +94,7 @@ uv run mcp dev mcp_server.py
 }
 ```
 
-**未來支援**（HTTP 傳輸）：
+**未來支援**(HTTP 傳輸):
 ```json
 {
   "mcpServers": {
@@ -110,13 +114,13 @@ uv run mcp dev mcp_server.py
 
 | 工具名稱 | 參數 | 功能描述 |
 |---------|------|---------|
-| `get_stock_data` | `stock_code: str` | 獲取股票基本資料（公司概況、產業別、市值等） |
-| `get_price_history` | `stock_code: str`, `period: str` | 獲取歷史價格數據（OHLCV、成交量） |
-| `get_realtime_data` | `stock_code: str` | 獲取即時股票資訊（當前價格、成交量） |
+| `get_stock_data` | `stock_code: str` | 獲取股票基本資料(公司概況、產業別、市值等) |
+| `get_price_history` | `stock_code: str`, `period: str` | 獲取歷史價格數據(OHLCV、成交量) |
+| `get_realtime_data` | `stock_code: str` | 獲取即時股票資訊(當前價格、成交量) |
 | `get_best_four_points` | `stock_code: str` | 四大買賣點技術分析 |
 | `get_market_overview` | 無 | 大盤指數和市場概況 |
 
-### MCP 資源（規劃中）
+### MCP 資源(規劃中)
 - `stock://info/{stock_code}` - 股票基本資訊
 - `stock://price/{stock_code}` - 價格歷史
 - `stock://realtime/{stock_code}` - 即時數據
@@ -127,9 +131,9 @@ uv run mcp dev mcp_server.py
 - 使用 `twstock` 函式庫進行資料擷取
 
 ### 效能特性
-- 即時資料快取：1分鐘 TTL
-- 歷史資料快取：30分鐘 TTL
-- API 速率限制：每5秒最多3個請求（符合 TWSE 限制）
+- 即時資料快取:1分鐘 TTL
+- 歷史資料快取:30分鐘 TTL
+- API 速率限制:每5秒最多3個請求(符合 TWSE 限制)
 
 ## 項目架構
 
@@ -142,7 +146,7 @@ tw-stock-agent/
 ├── pyproject.toml
 ├── mcp_server.py            # 🔄 FastMCP 伺服器實現
 ├── tw_stock_agent/
-│   ├── main.py              # ⚠️  FastAPI 實現（將移除）
+│   ├── main.py              # ⚠️  FastAPI 實現(將移除)
 │   ├── services/
 │   │   ├── stock_service.py  # 股票資料服務
 │   │   └── cache_service.py  # 快取服務
@@ -203,10 +207,10 @@ uv run python mcp_server.py
 ```
 
 ### 開發規範
-- **套件管理**: 僅使用 `uv`，禁止使用 `pip`
-- **程式碼風格**: 遵循 PEP 8，使用 `ruff` 進行檢查
+- **套件管理**: 僅使用 `uv`,禁止使用 `pip`
+- **程式碼風格**: 遵循 PEP 8,使用 `ruff` 進行檢查
 - **型別標註**: 所有函數必須有完整的型別標註
-- **文檔字串**: 使用 Google 風格，公開 API 必須有文檔
+- **文檔字串**: 使用 Google 風格,公開 API 必須有文檔
 - **測試**: 使用 `pytest` + `anyio` 進行異步測試
 - **行長度**: 最大 88 字元
 
@@ -222,7 +226,7 @@ uv run python mcp_server.py
 ### API 限制
 - **TWSE API**: 每5秒最多3個請求
 - **資料更新頻率**: 交易時間內每分鐘更新
-- **快取策略**: 即時資料1分鐘，歷史資料30分鐘
+- **快取策略**: 即時資料1分鐘,歷史資料30分鐘
 
 ### 開發限制
 - **市場交易時間**: 週一至週五 09:00-13:30 (台灣時間)
@@ -291,11 +295,11 @@ async def example_usage():
 
 ## 貢獻與回饋
 
-歡迎貢獻程式碼、回報問題或提出改進建議：
+歡迎貢獻程式碼、回報問題或提出改進建議:
 
 1. 查看 [TODO.md](TODO.md) 了解開發優先事項
 2. 遵循 [CLAUDE.md](CLAUDE.md) 開發規範  
 3. 提交 Issue 回報問題或建議功能
 4. 提交 Pull Request 貢獻程式碼
 
-**開發者**: 本專案正在積極開發中，歡迎參與貢獻！
+**開發者**: 本專案正在積極開發中,歡迎參與貢獻！
