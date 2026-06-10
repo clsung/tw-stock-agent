@@ -70,7 +70,6 @@ async def app_lifespan(server: FastMCP) -> AsyncIterator[AppContext]:
 # Initialize FastMCP with enhanced configuration and lifespan
 mcp = FastMCP(
     name="tw-stock-agent",
-    description="台灣股市資料MCP服務 - Taiwan Stock Market Data MCP Server",
     lifespan=app_lifespan
 )
 
@@ -337,5 +336,8 @@ async def invalidate_cache_tool(resource_pattern: Optional[str] = None) -> Dict[
         }
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+if __name__ == "__main__":
+    main()
