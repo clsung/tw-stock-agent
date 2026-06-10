@@ -25,9 +25,9 @@ class ResponseMetadata(BaseModel):
     model_config = ConfigDict(
         str_strip_whitespace=True,
         validate_assignment=True,
-        extra="forbid"
+        extra="ignore"
     )
-    
+
     source: str = Field(default="tw-stock-agent", description="Data source identifier")
     version: str = Field(default="1.0", description="Response format version")
     timestamp: datetime = Field(
@@ -59,7 +59,7 @@ class BaseStockResponse(BaseModel):
             datetime: lambda v: v.isoformat(),
             Decimal: lambda v: float(v)
         },
-        extra="forbid"
+        extra="ignore"
     )
     
     stock_code: str = Field(
